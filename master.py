@@ -1,9 +1,26 @@
-from baking import turn_on_off
 from settings import *
-from voxelize import *
+from voxels import *
+from ticks import *
+from multiprocessing import Queue
 
-# Instances
+#=============================================================#
+#       INITIALIZATION
+#=============================================================#
 
-bread = Food(
-    
-)
+oven = Oven()
+food = Food()
+
+mcps, ds, ks, ts, hs_mask = grid(oven, food)
+setup = initialize(mcps, ds, ks, ts, hs_mask, oven)
+
+#=============================================================#
+#       RUNTIME
+#=============================================================#
+
+while ticks < DURATION * TICKRATE:
+    ts, kfs, efs = next_tick(setup, ts)
+
+    if ticks % (TICKRATE) == 0:
+        with np.printoptions(precision=1, suppress=True):
+            print(ts[60:70, 25, 25])
+    ticks += 1
